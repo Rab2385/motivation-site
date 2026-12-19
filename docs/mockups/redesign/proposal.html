@@ -1,0 +1,85 @@
+<title>Quest redesign proposal</title>
+<meta name="claude:search" content="A redesign proposal for the Quest habit tracker: the day shown as a route of waypoints, a progress page with a dotted trail calendar, and achievements as collected stamps. Warm paper and night themes with one ember accent, presented as phone screens beside the current app, like a design pitch.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F0E6,#14120E);--card:light-dark(#FFFDF8,#1D1A15);--ink:light-dark(#1F1B16,#EFE9DE);
+  --mid:light-dark(#5E554A,#B3AB9E);--low:light-dark(#7B7266,#8C8579);--ember:light-dark(#A8441A,#F08A55);--line:light-dark(rgba(31,27,22,.1),rgba(239,233,222,.1))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(36px,6vw,52px)/1.05 "Newsreader",Georgia,serif;letter-spacing:-.02em;margin:0;max-width:16ch}
+h2{font:400 28px/1.15 "Newsreader",Georgia,serif;margin:0 0 8px}
+.lede{color:var(--mid);font-size:18px;max-width:60ch;margin:16px 0 0}
+.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:28px}
+figure{margin:0;flex:0 0 min(78vw,300px);scroll-snap-align:start}
+figure img{display:block;width:100%;border-radius:20px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+figcaption{font-size:14px;color:var(--mid);margin-top:10px}
+figcaption b{font-weight:500;color:var(--ink)}
+.nav{display:flex;gap:8px;margin-top:8px}
+.nav button{font:inherit;font-size:14px;height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.nav button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px;margin-top:24px}
+.ideas h3{font-weight:500;font-size:17px;margin:0 0 4px}
+.ideas h3 span{color:var(--ember)}
+.ideas p{color:var(--mid);margin:0;font-size:15px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:20px}
+.vs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px;color:var(--mid)}
+.vs b{display:block;font-weight:500;color:var(--ink);margin-bottom:2px}
+.old{display:flex;gap:16px;align-items:flex-start;margin-top:20px;flex-wrap:wrap}
+.old img{width:min(46vw,200px);border-radius:14px;border:1px solid var(--line)}
+.old p{flex:1 1 260px;color:var(--mid);margin:0}
+small{color:var(--low);font-size:13px}
+</style>
+
+<section class="band"><div class="wrap">
+  <small>Proposal · mockups only, no app code changed</small>
+  <h1>Quest as a journey, not a terminal</h1>
+  <p class="lede">Your day becomes a route you walk, morning to night. Every finished habit lights up the trail. Progress is the trail you leave behind, achievements are stamps you collect. Warm paper by day, a quiet night theme after dark, one ember accent for everything you've done.</p>
+  <div class="shots" id="shots">
+    <figure><img src="today-light.png" alt="Today screen, light"><figcaption><b>Today</b> · the day as a route</figcaption></figure>
+    <figure><img src="today-dark.png" alt="Today screen, dark"><figcaption><b>Today</b> · night theme</figcaption></figure>
+    <figure><img src="progress.png" alt="Progress screen"><figcaption><b>Progress</b> · your trail</figcaption></figure>
+    <figure><img src="you.png" alt="You screen"><figcaption><b>You</b> · level and stamps</figcaption></figure>
+  </div>
+  <div class="nav"><button id="prev" aria-label="Previous screen">‹ Previous</button><button id="next" aria-label="Next screen">Next ›</button></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Why this direction</h2>
+  <div class="ideas">
+    <div><h3>The name already says it</h3><p>"Quest" means a journey. The terminal look talks about code, not about you. A route, waypoints and stamps fit a habit app that wants to feel like an adventure.</p></div>
+    <div><h3>Readable at 7 a.m.</h3><p>Monospace is hard to scan on a phone. A calm sans for the interface and a book serif for the big moments make the screen readable at a glance.</p></div>
+    <div><h3>Reward you can see</h3><p>Today the reward is a number (+35). In the redesign the trail turns ember, the week dot fills and a stamp appears. The progress is something you look at, not a number you add up.</p></div>
+    <div><h3>One colour that means "done"</h3><p>Ember only appears on things you have finished or where you are now. Everything else stays paper and ink, so your progress is the brightest thing on screen.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What changes</h2>
+  <div class="vs">
+    <div><b>Home → Today</b>"1 of 14 done" as the headline, habit sections as stops along a route, progress bars inline for timed and counted habits</div>
+    <div><b>90-day focus</b>three compact area cards next to each other instead of a long list</div>
+    <div><b>Stats → Progress</b>one big number for the period, the heatmap as a dotted trail, weekday chart as bars</div>
+    <div><b>Profile → You</b>level as a ring, the 19 achievements as stamps with progress</div>
+    <div><b>Theme</b>light paper and dark night, following the phone setting</div>
+    <div><b>Stays the same</b>every feature, the data, the order of the screens, XP and levels</div>
+  </div>
+  <div class="old">
+    <img src="before-home-1.png" alt="Current home screen">
+    <p>For comparison: the current app. The redesign keeps all of its content and only changes how it looks and reads. Fonts: Newsreader and Instrument Sans (both free, OFL), bundled with the app.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const s=document.getElementById('shots');
+const step=d=>{const f=s.querySelector('figure');s.scrollBy({left:d*(f.offsetWidth+20),behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+s.tabIndex=0;s.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+}
+</script>
