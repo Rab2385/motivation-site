@@ -1,0 +1,63 @@
+<title>Quest unslop preview</title>
+<meta name="claude:search" content="A before and after comparison of the Quest habit tracker's phone screens. Pick home, stats or profile and swipe between the current app and the polished mockup. Dark night-blue screens with amber accents, like a design review board.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:dark;--bg:#0A0E17;--ink:#E7ECF5;--mid:#A3ABBC;--low:#7A8296;--amber:#E3A64F;--line:rgba(231,236,245,.1)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "DejaVu Sans Mono",ui-monospace,Menlo,monospace;margin:0;
+  padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 40px max(5vw,16px,env(safe-area-inset-left,0px))}
+h1{font-weight:400;font-size:24px;line-height:1.2;margin:0}
+h1 b{font-weight:400;color:var(--amber)}
+p{color:var(--mid);margin:8px 0 0;max-width:60ch;font-size:14px}
+nav{display:flex;gap:8px;margin:20px 0 16px;flex-wrap:wrap}
+nav button{font:inherit;font-size:14px;color:var(--mid);background:transparent;border:1px solid var(--line);border-radius:8px;height:44px;padding:0 16px;cursor:pointer}
+nav button[aria-pressed=true]{color:var(--amber);border-color:rgba(227,166,79,.5);background:rgba(227,166,79,.12)}
+nav button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px}
+.col h2{font-weight:400;font-size:13px;color:var(--low);margin:0 0 8px}
+.col h2 b{font-weight:400;color:var(--ink)}
+.col img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}
+.col img+img{margin-top:8px}
+@media(max-width:600px){.cols{grid-template-columns:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}
+  .col{flex:0 0 86%;scroll-snap-align:start}}
+.notes{max-width:860px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+.notes li{color:var(--mid);font-size:14px;margin:6px 0}
+.notes li b{font-weight:400;color:var(--ink)}
+small{display:block;color:var(--low);margin-top:24px;font-size:12px}
+</style>
+
+<h1><b>[Q]</b> quest — unslop preview</h1>
+<p>Left: the app as it is today. Right: the mockup after the polish pass. The terminal look stays, only the noise goes.</p>
+<nav id="tabs">
+  <button data-k="home" aria-pressed="true">home</button>
+  <button data-k="stats" aria-pressed="false">stats</button>
+  <button data-k="profile" aria-pressed="false">profile</button>
+</nav>
+<div class="cols">
+  <div class="col"><h2><b>before</b> · current app</h2><div id="before"></div></div>
+  <div class="col"><h2><b>after</b> · mockup</h2><img id="after" alt="Mockup after the polish pass"></div>
+</div>
+
+<ul class="notes">
+  <li><b>colour</b> amber only where it means something: done, today, progress, the main button</li>
+  <li><b>icons</b> emoji and rainbow icons become one quiet line-icon set</li>
+  <li><b>copy</b> "sat 19 dec" instead of "good afternoon", one quote per screen, fixed "+ + habit"</li>
+  <li><b>contrast</b> muted text from 3.1:1 to 4.8:1</li>
+  <li><b>stats</b> one strip of three numbers, the heatmap in amber instead of green</li>
+  <li><b>profile</b> achievements as a compact <code>[ ]</code> / <code>[✓]</code> list with progress</li>
+</ul>
+<small>Method: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0</small>
+
+<script>
+{
+const before={home:['before-home-1.png','before-home-2.png'],stats:['before-stats-1.png','before-stats-2.png'],profile:['before-profile-1.png','before-profile-2.png']};
+const tabs=document.getElementById('tabs'),b=document.getElementById('before'),a=document.getElementById('after');
+function show(k){
+  b.innerHTML=before[k].map(s=>`<img src="${s}" alt="Current ${k} screen">`).join('');
+  a.src='after-'+k+'.png';
+  for(const t of tabs.children)t.setAttribute('aria-pressed',t.dataset.k===k);
+}
+tabs.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)show(k)});
+show('home');
+}
+</script>
